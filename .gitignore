@@ -4,3 +4,4 @@ android/assets/
 android/data/
 android/res/mipmap-*/
 backup-*/
+/build/

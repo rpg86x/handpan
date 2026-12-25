@@ -970,7 +970,7 @@ function recStart() {
   if (recorder && recorder.state === 'paused') { recorder.resume(); recSince = performance.now(); recUpdate(); return; }
   if (recorder) return;
   player.pause(); player.currentTime = 0;
-  const mime = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/webm'].find(m => MediaRecorder.isTypeSupported(m));
+  const mime = [window.webkit?.messageHandlers?.saveAudio ? 'audio/mp4' : '', 'audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/webm'].find(m => m && MediaRecorder.isTypeSupported(m));
   recChunks = []; recElapsed = 0; recSince = performance.now();
   recorder = new MediaRecorder(capture.stream, mime ? { mimeType: mime } : undefined);
   recorder.ondataavailable = (e) => { if (e.data.size) recChunks.push(e.data); };
@@ -998,8 +998,16 @@ function recStop() {
   } else { player.pause(); player.currentTime = 0; recTimeEl.textContent = fmt(recElapsed); }
   recUpdate();
 }
+function macSave(chunks, mime) {
+  const save = window.webkit?.messageHandlers?.saveAudio;
+  if (!save) return false;
+  const reader = new FileReader();
+  reader.onload = () => save.postMessage({mime, data:reader.result.split(',')[1]});
+  reader.readAsDataURL(new Blob(chunks, {type:mime}));
+  return true;
+}
 function recSave() {
-  if (!recUrl) return;
+  if (!recUrl || macSave(recChunks, recMime)) return;
   const a = document.createElement('a');
   a.href = recUrl;
   a.download = 'Handpan-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + (recMime.includes('ogg') ? '.ogg' : '.webm');

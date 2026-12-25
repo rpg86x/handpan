@@ -118,7 +118,7 @@ function toggleRecording(){
   if(!window.MediaRecorder){status(tr().unsupported);return;}
   initAudio();studio.chunks=[];
   try{
-    const mime=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+    const mime=[window.webkit?.messageHandlers?.saveAudio?'audio/mp4':'','audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/webm'].find(m=>m&&MediaRecorder.isTypeSupported(m));
     const rec=new MediaRecorder(capture.stream,mime?{mimeType:mime}:undefined);studio.recorder=rec;
     rec.ondataavailable=e=>{if(e.data.size)studio.chunks.push(e.data);};
     rec.onstop=()=>{if(studio.url)URL.revokeObjectURL(studio.url);studio.mime=rec.mimeType;studio.url=URL.createObjectURL(new Blob(studio.chunks,{type:rec.mimeType}));studio.recorder=null;updateStudio();status(tr().saved);};
@@ -126,7 +126,7 @@ function toggleRecording(){
     rec.start(1000);status(tr().recording);updateStudio();
   }catch(e){studio.recorder=null;updateStudio();status(tr().error);console.error(e);}
 }
-function downloadRecording(){if(!studio.url)return;const a=document.createElement('a');a.href=studio.url;a.download='Handpan-'+new Date().toISOString().replace(/[:.]/g,'-')+(studio.mime.includes('ogg')?'.ogg':'.webm');a.click();}
+function downloadRecording(){if(!studio.url||macSave(studio.chunks,studio.mime))return;const a=document.createElement('a');a.href=studio.url;a.download='Handpan-'+new Date().toISOString().replace(/[:.]/g,'-')+(studio.mime.includes('ogg')?'.ogg':'.webm');a.click();}
 
 function stopLesson(){studio.lessonTimers.forEach(clearTimeout);studio.lessonTimers=[];studio.lesson=null;}
 function startLesson(){

@@ -1,6 +1,6 @@
 # Handpan 2.7
 
-A playable handpan for Windows that works offline. Play it with your QWERTY keyboard, the mouse or a touchscreen. Every sound is synthesized live with the Web Audio API, so there are no audio files and the app needs no internet.
+A playable handpan for macOS, Windows and Android that works offline. Play it with your QWERTY keyboard, the mouse or a touchscreen. Every sound is synthesized live with the Web Audio API, so there are no audio files and the app needs no internet.
 
 ![Handpan](logo.png)
 
@@ -49,6 +49,14 @@ The app reads physical key positions, so the pattern stays the same on AZERTY or
 ## Languages
 
 English (default) and Dutch, plus German, French and Spanish. Pick another language in the menu at the top right. On first start the app uses your system language if it's available.
+
+## Install (macOS)
+
+[Download Handpan 2.7 for Mac](https://github.com/rpg86x/handpan/raw/refs/heads/macos/Handpan-2.7-macOS.zip) · Apple silicon and Intel · macOS 13 or later
+
+Unzip the download, drag Handpan.app to Applications and open it. The app runs offline in its own window. Use Control-Command-F for full screen. Both recording controls use the Mac Save dialog.
+
+This community build is ad hoc signed and has not been notarized by Apple. macOS may block the downloaded app. To build locally with the Xcode Command Line Tools installed, run `bash macos/build.sh` from the repository root and copy `build/Handpan.app` to Applications.
 
 ## Install (Windows)
 
